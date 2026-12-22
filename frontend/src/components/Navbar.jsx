@@ -50,7 +50,8 @@ export default function Navbar() {
       elevation={0}
       sx={{
         backgroundColor: "#ffffff",
-        borderBottom: "1px solid #eeeeee",
+        borderBottom: "1px solid #f1f1f1",
+        boxShadow: "0 2px 4px rgba(0, 0, 0, 0.04)",
       }}
     >
       <Container maxWidth={false} disableGutters sx={{ px: "5px" }}>
