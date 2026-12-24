@@ -14,6 +14,9 @@ const linkStyle = {
 };
 
 export default function Stats() {
+  const DASHBOARD_URL =
+    import.meta.env.VITE_DASHBOARD_URL || "http://localhost:5174";
+
   return (
     <Container
       maxWidth={false}
@@ -125,7 +128,7 @@ export default function Stats() {
             <Link
               underline="none"
               color="#387ed1"
-              href="http://localhost:5174"
+              href={DASHBOARD_URL}
               sx={linkStyle}
             >
               Try Kite demo <ArrowForwardIcon sx={{ fontSize: "1.1rem" }} />

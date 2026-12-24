@@ -30,6 +30,8 @@ const logoLinkStyle = {
 };
 
 export default function Products() {
+  const DASHBOARD_URL =
+    import.meta.env.VITE_DASHBOARD_URL || "http://localhost:5174";
   return (
     <Container
       maxWidth={false}
@@ -96,7 +98,7 @@ export default function Products() {
             <Link
               underline="none"
               color="#387ed1"
-              href="http://localhost:5174"
+              href={DASHBOARD_URL}
               target="_blank"
               rel="noopener noreferrer"
               sx={linkStyle}

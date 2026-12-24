@@ -13,6 +13,10 @@ import {
 import SignupImg from "../../assets/signup.svg";
 
 export default function Hero() {
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3002";
+  const DASHBOARD_URL =
+    import.meta.env.VITE_DASHBOARD_URL || "http://localhost:5174";
+
   const [isLogin, setIsLogin] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -27,10 +31,10 @@ export default function Hero() {
       const endpoint = isLogin ? "/login" : "/signup";
       const payload = isLogin ? { email, password } : { name, email, password };
 
-      const res = await axios.post(`http://localhost:3002${endpoint}`, payload);
+      const res = await axios.post(`${API_URL}${endpoint}`, payload);
       const { token, user } = res.data;
 
-      window.location.href = `http://localhost:5174/?token=${encodeURIComponent(token)}&name=${encodeURIComponent(user.name)}`;
+      window.location.href = `${DASHBOARD_URL}/?token=${encodeURIComponent(token)}&name=${encodeURIComponent(user.name)}`;
     } catch (err) {
       setError(
         err.response?.data?.message ||

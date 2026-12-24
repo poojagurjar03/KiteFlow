@@ -28,9 +28,12 @@ export default function App() {
       window.history.replaceState({}, document.title, window.location.pathname);
     }
 
+    const FRONTEND_URL =
+      import.meta.env.VITE_FRONTEND_URL || "http://localhost:5173";
+
     const savedToken = localStorage.getItem("token");
     if (!savedToken) {
-      window.location.href = "http://localhost:5173/signup";
+      window.location.href = `${FRONTEND_URL}/signup`;
       return;
     }
 

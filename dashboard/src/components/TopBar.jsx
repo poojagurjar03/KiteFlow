@@ -92,10 +92,13 @@ export default function TopBar() {
     setAnchorElUser(null);
   };
 
+  const FRONTEND_URL =
+    import.meta.env.VITE_FRONTEND_URL || "http://localhost:5173";
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("userName");
-    window.location.href = "http://localhost:5173/signup";
+    window.location.href = `${FRONTEND_URL}/signup`;
   };
 
   return (
