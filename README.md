@@ -58,27 +58,25 @@ KiteFlow is split into three independently deployed services communicating via e
 
 ## Project Structure
 
-```text
-KiteFlow/
-├── backend/
-│   ├── controllers/        # Business logic (e.g., authController.js)
-│   ├── middleware/         # Reusable Express middleware (e.g., validate.js)
-│   ├── models/             # Mongoose schemas & models
-│   ├── routes/             # API route definitions (e.g., authRoutes.js)
-│   ├── schemas/            # Joi validation schemas (e.g., authSchema.js)
-│   ├── index.js            # Express app entry point, CORS, DB connection
-│   └── package.json
-├── dashboard/
-│   ├── src/                # Kite trading terminal (WatchList, Holdings, Orders, Charts)
-│   ├── index.html
-│   └── package.json
-├── frontend/
-│   ├── src/
-│   │   └── landing_page/   # Navbar, Footer, Home, Signup, and product pages
-│   ├── index.html
-│   └── package.json
-└── README.md
-```
+    KiteFlow/
+    ├── backend/
+    │   ├── controllers/        # Business logic (e.g., authController.js)
+    │   ├── middleware/         # Reusable Express middleware (e.g., validate.js)
+    │   ├── models/             # Mongoose schemas & models
+    │   ├── routes/             # API route definitions (e.g., authRoutes.js)
+    │   ├── schemas/            # Joi validation schemas (e.g., authSchema.js)
+    │   ├── index.js            # Express app entry point, CORS, DB connection
+    │   └── package.json
+    ├── dashboard/
+    │   ├── src/                # Kite trading terminal (WatchList, Holdings, Orders, Charts)
+    │   ├── index.html
+    │   └── package.json
+    ├── frontend/
+    │   ├── src/
+    │   │   └── landing_page/   # Navbar, Footer, Home, Signup, and product pages
+    │   ├── index.html
+    │   └── package.json
+    └── README.md
 
 ---
 
@@ -88,26 +86,26 @@ Create a `.env` file inside each service folder for local development (or set th
 
 ### `backend/.env`
 
-| Variable        | Description                                                                                                                                |
-| :-------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| `MONGO_URL`     | MongoDB Atlas connection string                                                                                                            |
-| `JWT_SECRET`    | Secret key used for signing and verifying JWTs                                                                                             |
-| `FRONTEND_URL`  | Allowed CORS origin for the landing/auth app (e.g., `[https://kiteflow.onrender.com](https://kiteflow.onrender.com)`)                      |
-| `DASHBOARD_URL` | Allowed CORS origin for the trading dashboard (e.g., `[https://kiteflow-dashboard.onrender.com](https://kiteflow-dashboard.onrender.com)`) |
+| Variable        | Description                                                                               |
+| :-------------- | :---------------------------------------------------------------------------------------- |
+| `MONGO_URL`     | MongoDB Atlas connection string                                                           |
+| `JWT_SECRET`    | Secret key used for signing and verifying JWTs                                            |
+| `FRONTEND_URL`  | Allowed CORS origin for the landing/auth app (`https://kiteflow.onrender.com`)            |
+| `DASHBOARD_URL` | Allowed CORS origin for the trading dashboard (`https://kiteflow-dashboard.onrender.com`) |
 
 ### `frontend/.env`
 
-| Variable             | Description                                                                                                         |
-| :------------------- | :------------------------------------------------------------------------------------------------------------------ |
-| `VITE_API_URL`       | Base URL of the backend API (`[https://kiteflow-api.onrender.com](https://kiteflow-api.onrender.com)`)              |
-| `VITE_DASHBOARD_URL` | URL of the trading dashboard (`[https://kiteflow-dashboard.onrender.com](https://kiteflow-dashboard.onrender.com)`) |
+| Variable             | Description                                                              |
+| :------------------- | :----------------------------------------------------------------------- |
+| `VITE_API_URL`       | Base URL of the backend API (`https://kiteflow-api.onrender.com`)        |
+| `VITE_DASHBOARD_URL` | URL of the trading dashboard (`https://kiteflow-dashboard.onrender.com`) |
 
 ### `dashboard/.env`
 
-| Variable            | Description                                                                                                         |
-| :------------------ | :------------------------------------------------------------------------------------------------------------------ |
-| `VITE_API_URL`      | Base URL of the backend API (`[https://kiteflow-api.onrender.com](https://kiteflow-api.onrender.com)`)              |
-| `VITE_FRONTEND_URL` | URL of the landing/auth app for logout redirects (`[https://kiteflow.onrender.com](https://kiteflow.onrender.com)`) |
+| Variable            | Description                                                                        |
+| :------------------ | :--------------------------------------------------------------------------------- |
+| `VITE_API_URL`      | Base URL of the backend API (`https://kiteflow-api.onrender.com`)                  |
+| `VITE_FRONTEND_URL` | URL of the landing/auth app for logout redirects (`https://kiteflow.onrender.com`) |
 
 ---
 
@@ -120,8 +118,68 @@ Create a `.env` file inside each service folder for local development (or set th
 
 _All validation errors return a consistent JSON structure:_
 
-```json
-{
-  "message": "Password must be at least 6 characters"
-}
-```
+    {
+      "message": "Password must be at least 6 characters"
+    }
+
+---
+
+## Local Development Setup
+
+### Prerequisites
+
+- Node.js (v18+ recommended)
+- MongoDB Atlas cluster (or local MongoDB instance)
+
+### 1. Clone the repository
+
+    git clone https://github.com/poojagurjar03/KiteFlow.git
+    cd KiteFlow
+
+### 2. Install dependencies for all three services
+
+    cd backend && npm install
+    cd ../frontend && npm install
+    cd ../dashboard && npm install
+
+### 3. Configure `.env` files
+
+Add the variables listed in the [Environment Variables](#environment-variables) section inside `backend/`, `frontend/`, and `dashboard/`.
+
+### 4. Start the services (in three separate terminals)
+
+    # Terminal 1 — Backend API
+    cd backend
+    node index.js
+
+    # Terminal 2 — Frontend (Landing & Auth)
+    cd frontend
+    npm run dev
+
+    # Terminal 3 — Trading Dashboard
+    cd dashboard
+    npm run dev
+
+---
+
+## Deployment Notes
+
+- **Render Free Tier:** The backend web service (`kiteflow-api`) may take a few seconds to wake up on the first request after inactivity.
+- **Linux Case Sensitivity:** All ES Module import paths match exact file casing (e.g., `./Hero` for `Hero.jsx`).
+- **SPA Routing:** Both `kiteflow` and `kiteflow-dashboard` use a `/* -> /index.html` **Rewrite** rule on Render so direct navigation to routes like `/signup` does not return a `404`.
+- **Vite Env Vars:** Any change to `VITE_*` variables requires a **Save, rebuild, and deploy** on Render because Vite embeds them at build time.
+
+---
+
+## Future Roadmap
+
+- Real-time market price streaming via WebSockets
+- Historical OHLC candlestick charts and portfolio analytics
+- Automated unit and integration tests for Joi validation and auth controllers
+
+---
+
+## Author
+
+**Pooja Nenaram Gurjar**  
+GitHub: [@poojagurjar03](https://github.com/poojagurjar03)
