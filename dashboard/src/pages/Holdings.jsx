@@ -9,13 +9,17 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  Button,
 } from "@mui/material";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import api from "../utils/api.js";
+import { GeneralContextObj } from "../components/GeneralContext";
 import { VerticalGraph } from "../components/VerticalGraph.jsx";
 
 export default function Holdings() {
   const [allHoldings, setAllHoldings] = useState([]);
+  const [isLive, setIsLive] = useState(true);
+  const { ordersUpdated } = useContext(GeneralContextObj);
 
   const totalInvestment = allHoldings.reduce(
     (sum, stock) => sum + Number(stock.avg) * Number(stock.qty),
@@ -53,7 +57,34 @@ export default function Holdings() {
       .catch((err) => {
         console.error("Failed to fetch holdings:", err);
       });
-  }, []);
+  }, [ordersUpdated]);
+
+  useEffect(() => {
+    if (!isLive) return;
+
+    const interval = setInterval(() => {
+      setAllHoldings((prevHoldings) =>
+        prevHoldings.map((stock) => {
+          const changePercent = (Math.random() - 0.5) * 0.02;
+          const newPrice = Number(
+            Math.max(1, stock.price * (1 + changePercent)).toFixed(2),
+          );
+
+          const netChange = ((newPrice - stock.avg) / stock.avg) * 100;
+          const dayChange = changePercent * 100;
+
+          return {
+            ...stock,
+            price: newPrice,
+            net: `${netChange >= 0 ? "+" : ""}${netChange.toFixed(2)}%`,
+            day: `${dayChange >= 0 ? "+" : ""}${dayChange.toFixed(2)}%`,
+          };
+        }),
+      );
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [isLive]);
 
   const labels = allHoldings.map((subArray) => subArray["name"]);
 
@@ -63,24 +94,42 @@ export default function Holdings() {
       {
         label: "Stock Price",
         data: allHoldings.map((stock) => stock.price),
-        backgroundColor: "rgba(255, 99, 132, 0.5)",
+        backgroundColor: allHoldings.map((stock) =>
+          stock.price >= stock.avg ? "#4caf50" : "#DF514C",
+        ),
+        borderRadius: 4,
       },
     ],
   };
 
   return (
     <Container sx={{ pt: "1.5rem", pb: "3rem" }}>
-      <Typography
-        variant="h5"
-        sx={{
-          fontSize: "1.3rem",
-          color: "#424242",
-          fontWeight: 400,
-          mb: 3,
-        }}
+      <Stack
+        direction="row"
+        sx={{ mb: 2, alignItems: "center", justifyContent: "space-between" }}
       >
-        Holdings ({allHoldings.length})
-      </Typography>
+        <Typography
+          variant="h5"
+          sx={{
+            fontSize: "1.3rem",
+            color: "#424242",
+            fontWeight: 400,
+            mb: 3,
+          }}
+        >
+          Holdings ({allHoldings.length})
+        </Typography>
+
+        <Button
+          variant={isLive ? "outlined" : "contained"}
+          size="small"
+          color={isLive ? "success" : "primary"}
+          onClick={() => setIsLive((prev) => !prev)}
+          sx={{ textTransform: "none", fontWeight: 500 }}
+        >
+          {isLive ? "● Live (Pause)" : "▶ Resume Live"}
+        </Button>
+      </Stack>
 
       <TableContainer
         sx={{

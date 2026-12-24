@@ -20,6 +20,9 @@ ChartJS.register(
 
 export const options = {
   responsive: true,
+  animation: {
+    duration: 400,
+  },
   plugins: {
     legend: {
       position: "top",
