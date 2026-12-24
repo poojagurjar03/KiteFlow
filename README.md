@@ -79,3 +79,49 @@ KiteFlow/
 │   └── package.json
 └── README.md
 ```
+
+---
+
+## Environment Variables
+
+Create a `.env` file inside each service folder for local development (or set them in the Render Dashboard for production). Do **not** include trailing slashes in URLs.
+
+### `backend/.env`
+
+| Variable        | Description                                                                                                                                |
+| :-------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
+| `MONGO_URL`     | MongoDB Atlas connection string                                                                                                            |
+| `JWT_SECRET`    | Secret key used for signing and verifying JWTs                                                                                             |
+| `FRONTEND_URL`  | Allowed CORS origin for the landing/auth app (e.g., `[https://kiteflow.onrender.com](https://kiteflow.onrender.com)`)                      |
+| `DASHBOARD_URL` | Allowed CORS origin for the trading dashboard (e.g., `[https://kiteflow-dashboard.onrender.com](https://kiteflow-dashboard.onrender.com)`) |
+
+### `frontend/.env`
+
+| Variable             | Description                                                                                                         |
+| :------------------- | :------------------------------------------------------------------------------------------------------------------ |
+| `VITE_API_URL`       | Base URL of the backend API (`[https://kiteflow-api.onrender.com](https://kiteflow-api.onrender.com)`)              |
+| `VITE_DASHBOARD_URL` | URL of the trading dashboard (`[https://kiteflow-dashboard.onrender.com](https://kiteflow-dashboard.onrender.com)`) |
+
+### `dashboard/.env`
+
+| Variable            | Description                                                                                                         |
+| :------------------ | :------------------------------------------------------------------------------------------------------------------ |
+| `VITE_API_URL`      | Base URL of the backend API (`[https://kiteflow-api.onrender.com](https://kiteflow-api.onrender.com)`)              |
+| `VITE_FRONTEND_URL` | URL of the landing/auth app for logout redirects (`[https://kiteflow.onrender.com](https://kiteflow.onrender.com)`) |
+
+---
+
+## API Endpoints
+
+| Method | Endpoint  | Validation               | Description                                                                |
+| :----- | :-------- | :----------------------- | :------------------------------------------------------------------------- |
+| `POST` | `/signup` | `validate(signupSchema)` | Registers a new user, validates name/email/password, returns auth response |
+| `POST` | `/login`  | `validate(loginSchema)`  | Authenticates an existing user, validates email/password, issues JWT       |
+
+_All validation errors return a consistent JSON structure:_
+
+```json
+{
+  "message": "Password must be at least 6 characters"
+}
+```
