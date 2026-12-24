@@ -92,7 +92,9 @@ export default function Team() {
             <Link
               underline="none"
               color="#387ed1"
-              href="#"
+              href="https://nithinkamath.me/"
+              target="_blank"
+              rel="noopener noreferrer"
               sx={{ "&:hover": { color: "#424242" }, fontWeight: 500 }}
             >
               Homepage
@@ -101,7 +103,9 @@ export default function Team() {
             <Link
               underline="none"
               color="#387ed1"
-              href="#"
+              href="https://tradingqna.com/u/nithin/summary"
+              target="_blank"
+              rel="noopener noreferrer"
               sx={{ "&:hover": { color: "#424242" }, fontWeight: 500 }}
             >
               TradingQnA
@@ -110,7 +114,9 @@ export default function Team() {
             <Link
               underline="none"
               color="#387ed1"
-              href="#"
+              href="https://x.com/Nithin0dha"
+              target="_blank"
+              rel="noopener noreferrer"
               sx={{ "&:hover": { color: "#424242" }, fontWeight: 500 }}
             >
               Twitter

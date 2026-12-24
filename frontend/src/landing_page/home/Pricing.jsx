@@ -5,10 +5,11 @@ import Pricing0Img from "../../assets/pricing0.svg";
 import PricingEquityImg from "../../assets/pricing0.svg";
 import IntradayTradesImg from "../../assets/intradayTrades.svg";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { Link as RouterLink } from "react-router-dom";
 
 export default function Pricing() {
   return (
-    <section className="pricing">
+    <>
       <Container
         maxWidth={false}
         disableGutters
@@ -39,9 +40,11 @@ export default function Pricing() {
             Connect, simple HTTP APIs to place orders, stream market data,
             manage your account, and more.
             <Link
+              href="https://kite.trade/"
+              target="_blank"
+              rel="noopener noreferrer"
               underline="none"
               color="#387ed1"
-              href="#"
               sx={{
                 color: "#387ed1",
                 fontWeight: 500,
@@ -98,7 +101,8 @@ export default function Pricing() {
             <Link
               underline="none"
               color="#387ed1"
-              href="#"
+              component={RouterLink}
+              to="/pricing"
               sx={{
                 color: "#387ed1",
                 fontWeight: 500,
@@ -142,6 +146,6 @@ export default function Pricing() {
           </Stack>
         </Stack>
       </Container>
-    </section>
+    </>
   );
 }

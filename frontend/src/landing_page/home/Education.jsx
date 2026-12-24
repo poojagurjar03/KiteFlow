@@ -69,7 +69,9 @@ export default function Education() {
           <Link
             underline="none"
             color="#387ed1"
-            href="#"
+            href="https://zerodha.com/varsity/"
+            target="_blank"
+            rel="noopener noreferrer"
             sx={{ ...linkStyle, mb: "2rem" }}
           >
             Varsity
@@ -82,7 +84,14 @@ export default function Education() {
             TradingQ&A, the most active trading and investment community in
             India for all your market related queries.
           </Typography>
-          <Link underline="none" color="#387ed1" href="#" sx={linkStyle}>
+          <Link
+            underline="none"
+            color="#387ed1"
+            href="https://tradingqna.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={linkStyle}
+          >
             TradingQ&A
             <ArrowForwardIcon sx={{ fontSize: "1.1rem" }} />
           </Link>

@@ -1,4 +1,5 @@
 import { Container, Typography, Button } from "@mui/material";
+import { Link } from "react-router-dom";
 
 export default function OpenAccount() {
   return (
@@ -37,6 +38,8 @@ export default function OpenAccount() {
         </Typography>
 
         <Button
+          component={Link}
+          to="/signup"
           variant="contained"
           size="large"
           sx={{

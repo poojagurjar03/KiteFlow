@@ -1,5 +1,6 @@
 import { Box, Container, Typography, Button } from "@mui/material";
 import HeroImage from "../../assets/homeHero.png";
+import { Link } from "react-router-dom";
 
 export default function Hero() {
   return (
@@ -32,6 +33,8 @@ export default function Hero() {
         ETFs, bonds, and more.
       </Typography>
       <Button
+        component={Link}
+        to="/signup"
         variant="contained"
         size="large"
         sx={{

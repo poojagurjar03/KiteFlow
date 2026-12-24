@@ -24,78 +24,191 @@ const ticketCategories = [
     title: "Account Opening",
     icon: <ControlPointOutlinedIcon sx={{ color: "#387ed1" }} />,
     links: [
-      "Resident individual",
-      "Minor",
-      "Non Resident Indian (NRI)",
-      "Company, Partnership, HUF and LLP",
-      "Glossary",
+      {
+        label: "Resident individual",
+        url: "https://support.zerodha.com/category/account-opening/resident-individual",
+      },
+      {
+        label: "Minor",
+        url: "https://support.zerodha.com/category/account-opening/minor",
+      },
+      {
+        label: "Non Resident Indian (NRI)",
+        url: "https://support.zerodha.com/category/account-opening/nri-account-opening",
+      },
+      {
+        label: "Company, Partnership, HUF and LLP",
+        url: "https://support.zerodha.com/category/account-opening/company-partnership-and-huf-account-opening",
+      },
+      {
+        label: "Glossary",
+        url: "https://support.zerodha.com/category/account-opening/glossary",
+      },
     ],
   },
   {
     title: "Your Zerodha Account",
     icon: <AccountCircleOutlinedIcon sx={{ color: "#387ed1" }} />,
     links: [
-      "Your Profile",
-      "Account modification",
-      "Client Master Report (CMR) and Depository Participant (DP)",
-      "Nomination",
-      "Transfer and conversion of securities",
+      {
+        label: "Your Profile",
+        url: "https://support.zerodha.com/category/your-zerodha-account/your-profile",
+      },
+      {
+        label: "Account modification",
+        url: "https://support.zerodha.com/category/your-zerodha-account/account-modification-and-segment-addition",
+      },
+      {
+        label: "Client Master Report (CMR) and Depository Participant (DP)",
+        url: "https://support.zerodha.com/category/your-zerodha-account/dp-id-and-bank-details",
+      },
+      {
+        label: "Nomination",
+        url: "https://support.zerodha.com/category/your-zerodha-account/nomination-process",
+      },
+      {
+        label: "Transfer and conversion of securities",
+        url: "https://support.zerodha.com/category/your-zerodha-account/transfer-of-shares-and-conversion-of-shares",
+      },
     ],
   },
   {
     title: "Kite",
     icon: <ArrowCircleLeftOutlinedIcon sx={{ color: "#387ed1" }} />,
     links: [
-      "IPO",
-      "Trading FAQs",
-      "Margin Trading Facility (MTF) and Margins",
-      "Charts and orders",
-      "Alerts and Nudges",
-      "General",
+      {
+        label: "IPO",
+        url: "https://support.zerodha.com/category/trading-and-markets/ipo",
+      },
+      {
+        label: "Trading FAQs",
+        url: "https://support.zerodha.com/category/trading-and-markets/trading-faqs",
+      },
+      {
+        label: "Margin Trading Facility (MTF) and Margins",
+        url: "https://support.zerodha.com/category/trading-and-markets/margins",
+      },
+      {
+        label: "Charts and orders",
+        url: "https://support.zerodha.com/category/trading-and-markets/charts-and-orders",
+      },
+      {
+        label: "Alerts and Nudges",
+        url: "https://support.zerodha.com/category/trading-and-markets/alerts-and-nudges",
+      },
+      {
+        label: "General",
+        url: "https://support.zerodha.com/category/trading-and-markets/general-kite",
+      },
     ],
   },
   {
     title: "Funds",
     icon: <MonetizationOnOutlinedIcon sx={{ color: "#387ed1" }} />,
-    links: ["Add money", "Withdraw money", "Add bank accounts", "eMandates"],
+    links: [
+      {
+        label: "Add money",
+        url: "https://support.zerodha.com/category/funds/adding-funds",
+      },
+      {
+        label: "Withdraw money",
+        url: "https://support.zerodha.com/category/funds/fund-withdrawal",
+      },
+      {
+        label: "Add bank accounts",
+        url: "https://support.zerodha.com/category/funds/adding-bank-accounts",
+      },
+      {
+        label: "eMandates",
+        url: "https://support.zerodha.com/category/funds/mandate",
+      },
+    ],
   },
   {
     title: "Console",
     icon: <DonutLargeOutlinedIcon sx={{ color: "#387ed1" }} />,
     links: [
-      "Portfolio",
-      "Corporate actions",
-      "Funds statement",
-      "Reports",
-      "Profile",
-      "Segments",
+      {
+        label: "Portfolio",
+        url: "https://support.zerodha.com/category/console/portfolio",
+      },
+      {
+        label: "Corporate actions",
+        url: "https://support.zerodha.com/category/console/corporate-actions",
+      },
+      {
+        label: "Funds statement",
+        url: "https://support.zerodha.com/category/console/funds-statement",
+      },
+      {
+        label: "Reports",
+        url: "https://support.zerodha.com/category/console/reports",
+      },
+      {
+        label: "Profile",
+        url: "https://support.zerodha.com/category/console/profile",
+      },
+      {
+        label: "Segments",
+        url: "https://support.zerodha.com/category/console/segments",
+      },
     ],
   },
   {
     title: "Coin",
     icon: <TollOutlinedIcon sx={{ color: "#387ed1" }} />,
     links: [
-      "Mutual funds",
-      "National Pension Scheme (NPS)",
-      "Fixed Deposit (FD)",
-      "Features on Coin",
-      "Payments and Orders",
-      "General",
+      {
+        label: "Mutual funds",
+        url: "https://support.zerodha.com/category/mutual-funds/understanding-mutual-funds",
+      },
+      {
+        label: "National Pension Scheme (NPS)",
+        url: "https://support.zerodha.com/category/mutual-funds/nps",
+      },
+      {
+        label: "Fixed Deposit (FD)",
+        url: "https://support.zerodha.com/category/mutual-funds/fixed-deposits",
+      },
+      {
+        label: "Features on Coin",
+        url: "https://support.zerodha.com/category/mutual-funds/coin-app",
+      },
+      {
+        label: "Payments and Orders",
+        url: "https://support.zerodha.com/category/mutual-funds/transaction-and-payment",
+      },
+      {
+        label: "General",
+        url: "https://support.zerodha.com/category/mutual-funds/general-coin",
+      },
     ],
   },
 ];
 
 const featuredNotices = [
-  "Surveillance measure on scrips - December 2026",
-  "Latest Intraday leverages and Square-off timings",
+  {
+    label: "Surveillance measure on scrips - December 2026",
+    url: "https://zerodha.com/marketintel/bulletin/",
+  },
+  {
+    label: "Latest Intraday leverages and Square-off timings",
+    url: "https://zerodha.com/margin-calculator/Equity/",
+  },
 ];
 
 const quickLinks = [
-  "1. Track account opening",
-  "2. Track segment activation",
-  "3. Intraday margins",
-  "4. Kite user manual",
-  "5. Learn how to create a ticket",
+  { label: "1. Track account opening", url: "https://support.zerodha.com/" },
+  { label: "2. Track segment activation", url: "https://support.zerodha.com/" },
+  {
+    label: "3. Intraday margins",
+    url: "https://zerodha.com/margin-calculator/Equity/",
+  },
+  { label: "4. Kite user manual", url: "https://kite.trade/docs/kite/" },
+  {
+    label: "5. Learn how to create a ticket",
+    url: "https://support.zerodha.com/category/your-zerodha-account/your-profile/ticket-creation",
+  },
 ];
 
 export default function SupportBody() {
@@ -179,9 +292,11 @@ export default function SupportBody() {
                   }}
                 >
                   {category.links.map((item) => (
-                    <li key={item}>
+                    <li key={item.label}>
                       <Link
-                        href="#"
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         underline="none"
                         sx={{
                           color: "#387ed1",
@@ -189,7 +304,7 @@ export default function SupportBody() {
                           "&:hover": { color: "#424242" },
                         }}
                       >
-                        {item}
+                        {item.label}
                       </Link>
                     </li>
                   ))}
@@ -219,9 +334,11 @@ export default function SupportBody() {
               }}
             >
               {featuredNotices.map((notice) => (
-                <li key={notice}>
+                <li key={notice.label}>
                   <Link
-                    href="#"
+                    href={notice.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     underline="always"
                     sx={{
                       color: "#387ed1",
@@ -230,7 +347,7 @@ export default function SupportBody() {
                       "&:hover": { color: "#424242" },
                     }}
                   >
-                    {notice}
+                    {notice.label}
                   </Link>
                 </li>
               ))}
@@ -266,14 +383,16 @@ export default function SupportBody() {
             <List disablePadding>
               {quickLinks.map((item, idx) => (
                 <ListItem
-                  key={item}
+                  key={item.label}
                   divider={idx !== quickLinks.length - 1}
                   sx={{ px: 2.5, py: 1.3 }}
                 >
                   <ListItemText
                     primary={
                       <Link
-                        href="#"
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         underline="none"
                         sx={{
                           color: "#387ed1",
@@ -281,7 +400,7 @@ export default function SupportBody() {
                           "&:hover": { color: "#424242" },
                         }}
                       >
-                        {item}
+                        {item.label}
                       </Link>
                     }
                   />

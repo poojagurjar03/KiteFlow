@@ -74,9 +74,12 @@ export default function Funds() {
     <Container sx={{ pt: "1.5rem", pb: "3rem" }}>
       <Stack
         direction={{ xs: "column", sm: "row" }}
-        justifyContent="flex-end"
         spacing={1.5}
-        sx={{ alignItems: { xs: "flex-start", sm: "center" }, mb: 4 }}
+        sx={{
+          alignItems: { xs: "flex-start", sm: "center" },
+          mb: 4,
+          justifyContent: "flex-end",
+        }}
       >
         <Typography sx={{ fontSize: "0.85rem", color: "#9b9b9b", mr: 1 }}>
           Instant, zero-cost fund transfers with UPI

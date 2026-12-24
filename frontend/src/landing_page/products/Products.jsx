@@ -45,7 +45,12 @@ export default function Products() {
         }}
       >
         <Box sx={{ flex: 6 }}>
-          <Link href="#" sx={{ ...logoLinkStyle, ml: "2rem" }}>
+          <Link
+            href="https://zerodha.com/products/kite"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{ ...logoLinkStyle, ml: "2rem" }}
+          >
             <Box
               component="img"
               src={KiteImg}
@@ -88,11 +93,25 @@ export default function Products() {
             seamlessly on your Android and iOS devices.
           </Typography>
           <Stack direction="row" spacing={10} useFlexGap>
-            <Link underline="none" color="#387ed1" href="#" sx={linkStyle}>
+            <Link
+              underline="none"
+              color="#387ed1"
+              href="http://localhost:5174"
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={linkStyle}
+            >
               Try demo
               <ArrowForwardIcon sx={{ fontSize: "1.1rem" }} />
             </Link>
-            <Link underline="none" color="#387ed1" href="#" sx={linkStyle}>
+            <Link
+              underline="none"
+              color="#387ed1"
+              href="https://zerodha.com/products/kite"
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={linkStyle}
+            >
               Learn more
               <ArrowForwardIcon sx={{ fontSize: "1.1rem" }} />
             </Link>
@@ -105,7 +124,12 @@ export default function Products() {
               gap: 2,
             }}
           >
-            <a className="playStoreImg" href="/">
+            <a
+              className="playStoreImg"
+              href="https://play.google.com/store/apps/details?id=com.zerodha.kite3"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 src={GooglePlayImg}
                 alt="PlayStore Image"
@@ -116,7 +140,12 @@ export default function Products() {
                 }}
               />
             </a>
-            <a className="appStoreImg" href="/">
+            <a
+              className="appStoreImg"
+              href="https://apps.apple.com/in/app/kite-zerodha/id1449453802"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 src={AppStoreImg}
                 alt="AppStore Image"
@@ -166,13 +195,25 @@ export default function Products() {
             your trades and investments with in-depth reports and
             visualisations.
           </Typography>
-          <Link underline="none" color="#387ed1" href="#" sx={linkStyle}>
+          <Link
+            underline="none"
+            color="#387ed1"
+            href="https://zerodha.com/products/console"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={linkStyle}
+          >
             Learn more
             <ArrowForwardIcon sx={{ fontSize: "1.1rem" }} />
           </Link>
         </Box>
         <Box sx={{ flex: 6 }}>
-          <Link href="#" sx={{ ...logoLinkStyle, mr: "1rem" }}>
+          <Link
+            href="https://zerodha.com/products/console"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{ ...logoLinkStyle, mr: "1rem" }}
+          >
             <Box
               component="img"
               src={ConsoleImg}
@@ -199,7 +240,12 @@ export default function Products() {
         }}
       >
         <Box sx={{ flex: 6 }}>
-          <Link href="#" sx={{ ...logoLinkStyle, mx: 0 }}>
+          <Link
+            href="https://coin.zerodha.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{ ...logoLinkStyle, mx: 0 }}
+          >
             <Box
               component="img"
               src={CoinImg}
@@ -241,7 +287,14 @@ export default function Products() {
             to your Demat account. Enjoy the investment experience on your
             Android and iOS devices.
           </Typography>
-          <Link underline="none" color="#387ed1" href="#" sx={linkStyle}>
+          <Link
+            underline="none"
+            color="#387ed1"
+            href="https://coin.zerodha.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={linkStyle}
+          >
             Coin
             <ArrowForwardIcon sx={{ fontSize: "1.1rem" }} />
           </Link>
@@ -253,7 +306,12 @@ export default function Products() {
               gap: 2,
             }}
           >
-            <a className="playStoreImg" href="/">
+            <a
+              className="playStoreImg"
+              href="https://play.google.com/store/apps/details?id=com.zerodha.coin"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 src={GooglePlayImg}
                 alt="PlayStore Image"
@@ -264,7 +322,12 @@ export default function Products() {
                 }}
               />
             </a>
-            <a className="appStoreImg" href="/">
+            <a
+              className="appStoreImg"
+              href="https://apps.apple.com/in/app/coin-by-zerodha/id1392892554"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 src={AppStoreImg}
                 alt="AppStore Image"
@@ -314,13 +377,25 @@ export default function Products() {
             simple HTTP/JSON APIs. If you are a startup, build your investment
             app and showcase it to our clientbase.
           </Typography>
-          <Link underline="none" color="#387ed1" href="#" sx={linkStyle}>
+          <Link
+            underline="none"
+            color="#387ed1"
+            href="https://kite.trade/"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={linkStyle}
+          >
             Kite Connect
             <ArrowForwardIcon sx={{ fontSize: "1.1rem" }} />
           </Link>
         </Box>
         <Box sx={{ flex: 6 }}>
-          <Link href="#" sx={{ ...logoLinkStyle, ml: "auto" }}>
+          <Link
+            href="https://zerodha.com/products/api/"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{ ...logoLinkStyle, ml: "auto" }}
+          >
             <Box
               component="img"
               src={KiteConnectImg}
@@ -347,7 +422,12 @@ export default function Products() {
         }}
       >
         <Box sx={{ flex: 6 }}>
-          <Link href="#" sx={logoLinkStyle}>
+          <Link
+            href="https://play.google.com/store/apps/details?id=com.zerodha.varsity"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={logoLinkStyle}
+          >
             <Box
               component="img"
               src={VarsityProductImg}
@@ -397,7 +477,12 @@ export default function Products() {
               gap: 2,
             }}
           >
-            <a className="playStoreImg" href="/">
+            <a
+              className="playStoreImg"
+              href="https://play.google.com/store/apps/details?id=com.zerodha.varsity"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 src={GooglePlayImg}
                 alt="PlayStore Image"
@@ -408,7 +493,12 @@ export default function Products() {
                 }}
               />
             </a>
-            <a className="appStoreImg" href="/">
+            <a
+              className="appStoreImg"
+              href="https://apps.apple.com/in/app/zerodha-varsity/id1474610753"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 src={AppStoreImg}
                 alt="AppStore Image"
@@ -431,7 +521,9 @@ export default function Products() {
         <Link
           underline="none"
           color="#387ed1"
-          href="#"
+          href="https://zerodha.tech/"
+          target="_blank"
+          rel="noopener noreferrer"
           sx={{ ...linkStyle, fontSize: "1.5rem" }}
         >
           Zerodha.tech

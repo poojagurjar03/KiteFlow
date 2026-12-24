@@ -1,8 +1,10 @@
-import { Button, Grow, Stack, Tooltip } from "@mui/material";
+import { Button, Stack, Tooltip } from "@mui/material";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import DeleteIcon from "@mui/icons-material/Delete";
 import MarketDepthIcon from "@mui/icons-material/FormatAlignCenter";
 import MoreIcon from "@mui/icons-material/MoreHoriz";
+import { GeneralContextObj } from "./GeneralContext";
+import { useContext } from "react";
 
 const btnStyle = {
   minWidth: "42px",
@@ -14,7 +16,17 @@ const btnStyle = {
   lineHeight: 1,
 };
 
-export default function WatchListActions({ uid }) {
+export default function WatchListActions({ uid, price }) {
+  const generalContext = useContext(GeneralContextObj);
+
+  const handleBuyClick = () => {
+    generalContext.openBuyWindow(uid, "BUY", price);
+  };
+
+  const handleSellClick = () => {
+    generalContext.openBuyWindow(uid, "SELL", price);
+  };
+
   return (
     <Stack
       direction="row"
@@ -31,6 +43,7 @@ export default function WatchListActions({ uid }) {
         <Button
           variant="contained"
           disableElevation
+          onClick={handleBuyClick}
           sx={{
             ...btnStyle,
             backgroundColor: "#4184f3",
@@ -47,6 +60,7 @@ export default function WatchListActions({ uid }) {
         <Button
           variant="contained"
           disableElevation
+          onClick={handleSellClick}
           sx={{
             ...btnStyle,
             backgroundColor: "#DF514C",

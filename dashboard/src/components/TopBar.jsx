@@ -92,6 +92,12 @@ export default function TopBar() {
     setAnchorElUser(null);
   };
 
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("userName");
+    window.location.href = "http://localhost:5173/signup";
+  };
+
   return (
     <AppBar
       position="sticky"
@@ -292,7 +298,7 @@ export default function TopBar() {
                 },
               }}
             >
-              Username
+              {localStorage.getItem("userName") || "Username"}
             </Typography>
           </IconButton>
           <Menu
@@ -314,7 +320,12 @@ export default function TopBar() {
             {settings.map((setting) => (
               <MenuItem
                 key={setting.title}
-                onClick={handleCloseUserMenu}
+                onClick={() => {
+                  handleCloseUserMenu();
+                  if (setting.title === "Logout") {
+                    handleLogout();
+                  }
+                }}
                 sx={{ gap: 1.5 }}
               >
                 <Box

@@ -1,3 +1,5 @@
+import { useState } from "react";
+import axios from "axios";
 import {
   Container,
   Box,
@@ -11,6 +13,32 @@ import {
 import SignupImg from "../../assets/signup.svg";
 
 export default function Hero() {
+  const [isLogin, setIsLogin] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+
+    try {
+      const endpoint = isLogin ? "/login" : "/signup";
+      const payload = isLogin ? { email, password } : { name, email, password };
+
+      const res = await axios.post(`http://localhost:3002${endpoint}`, payload);
+      const { token, user } = res.data;
+
+      window.location.href = `http://localhost:5174/?token=${encodeURIComponent(token)}&name=${encodeURIComponent(user.name)}`;
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          "Something went wrong. Please try again.",
+      );
+    }
+  };
+
   return (
     <Container maxWidth={false} disableGutters sx={{ py: { xs: 5, md: 8 } }}>
       <Box
@@ -73,6 +101,8 @@ export default function Hero() {
           />
         </Box>
         <Box
+          component="form"
+          onSubmit={handleSubmit}
           sx={{
             flex: 4,
             ml: "5rem",
@@ -88,10 +118,10 @@ export default function Hero() {
               color: "#424242",
               textAlign: "left",
               fontWeight: 500,
-              mb: "1rem",
+              mb: "0.5rem",
             }}
           >
-            Signup now
+            {isLogin ? "Login to Kite" : "Signup now"}
           </Typography>
           <Typography
             variant="subtitle1"
@@ -100,40 +130,58 @@ export default function Hero() {
               textAlign: "left",
               fontWeight: 400,
               opacity: 0.7,
-              fontSize: "1.2rem",
-              mb: "1rem",
+              fontSize: "1.1rem",
+              mb: "1.5rem",
             }}
           >
-            Or track your existing application
+            {isLogin
+              ? "Enter your email and password to continue"
+              : "Or track your existing application"}
           </Typography>
-          <TextField
-            placeholder="Enter your mobile number"
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment
-                    position="start"
-                    sx={{
-                      borderRight: "1px solid #dbdbdb",
-                      pr: 1.5,
-                      mr: 1.5,
-                      height: "100%",
-                    }}
-                  >
-                    🇮🇳 +91
-                  </InputAdornment>
-                ),
-              },
-            }}
-          />
+
+          <Stack spacing={2}>
+            {!isLogin && (
+              <TextField
+                label="Full Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                fullWidth
+              />
+            )}
+            <TextField
+              label="Email Address"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              fullWidth
+            />
+            <TextField
+              label="Password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              fullWidth
+            />
+          </Stack>
+
+          {error && (
+            <Typography variant="body2" sx={{ color: "#DF514C", mt: 1.5 }}>
+              {error}
+            </Typography>
+          )}
+
           <Button
+            type="submit"
             variant="contained"
             size="large"
             sx={{
-              mt: "2rem",
+              mt: "1.5rem",
               textTransform: "none",
-              fontSize: 24,
-              padding: "6px 35px",
+              fontSize: 20,
+              padding: "8px 35px",
               "&:hover": {
                 backgroundColor: "#000000",
               },
@@ -141,11 +189,28 @@ export default function Hero() {
               width: "300px",
             }}
           >
-            Get OTP
+            {isLogin ? "Login" : "Sign Up"}
           </Button>
+
+          <Typography variant="body2" sx={{ mt: "1.5rem", color: "#424242" }}>
+            {isLogin ? "Don't have an account? " : "Already have an account? "}
+            <Link
+              component="button"
+              type="button"
+              underline="none"
+              onClick={() => {
+                setIsLogin(!isLogin);
+                setError("");
+              }}
+              sx={{ color: "#387ed1", fontWeight: 500 }}
+            >
+              {isLogin ? "Sign up here" : "Login here"}
+            </Link>
+          </Typography>
+
           <Typography
             variant="body2"
-            sx={{ mt: "2.5rem", color: "#424242", opacity: 0.9 }}
+            sx={{ mt: "1.5rem", color: "#424242", opacity: 0.9 }}
           >
             By proceeding, you agree to the Zerodha{" "}
             <Link
@@ -162,16 +227,6 @@ export default function Hero() {
               sx={{ color: "#387ed1", fontWeight: 500 }}
             >
               privacy policy
-            </Link>
-          </Typography>
-          <Typography variant="body2" sx={{ mt: "2.5rem", color: "#424242" }}>
-            Looking to open NRI account?{" "}
-            <Link
-              href="#"
-              underline="none"
-              sx={{ color: "#387ed1", fontWeight: 500 }}
-            >
-              Click here
             </Link>
           </Typography>
         </Box>
@@ -210,7 +265,9 @@ export default function Hero() {
           Move your holdings to Zerodha and we'll cover your transfer costs, up
           to ₹500,{" "}
           <Link
-            href="#"
+            href="https://support.zerodha.com/category/your-zerodha-account/transfer-of-shares-and-conversion-of-shares/transfer-securities/articles/how-do-i-transfer-shares-from-another-demat-account-to-my-zerodha-demat"
+            target="_blank"
+            rel="noopener noreferrer"
             underline="none"
             sx={{ color: "#387ed1", fontWeight: 500 }}
           >

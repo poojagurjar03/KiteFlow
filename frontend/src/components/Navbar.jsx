@@ -11,8 +11,8 @@ import {
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import Logo from "../assets/logo.svg";
-import { Link as RouterLink } from "react-router";
-import { NavLink } from "react-router";
+import { Link as RouterLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 const pages = [
   { label: "Signup", path: "/signup" },

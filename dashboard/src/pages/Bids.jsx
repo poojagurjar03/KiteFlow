@@ -12,7 +12,7 @@ export default function Bids() {
           value={tab}
           onChange={(_, newValue) => setTab(newValue)}
           textColor="inherit"
-          TabIndicatorProps={{ sx: { backgroundColor: "#DF514C" } }}
+          slotProps={{ indicator: { style: { backgroundColor: "#DF514C" } } }}
         >
           <Tab
             label="IPO"

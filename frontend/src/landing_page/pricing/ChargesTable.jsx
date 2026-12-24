@@ -49,11 +49,23 @@ const extraChargeTables = [
         holdings value, charged quarterly.
         <br />
         To learn more about BSDA,{" "}
-        <Link href="#" underline="none" sx={{ color: "#387ed1" }}>
+        <Link
+          href="https://support.zerodha.com/category/account-opening/offline-account-opening/bsda/articles/how-to-open-a-basic-service-demat-account-at-zerodha"
+          target="_blank"
+          rel="noopener noreferrer"
+          underline="none"
+          sx={{ color: "#387ed1", fontWeight: 500 }}
+        >
           click here
         </Link>
         . To learn more about AMC,{" "}
-        <Link href="#" underline="none" sx={{ color: "#387ed1" }}>
+        <Link
+          href="https://support.zerodha.com/category/account-opening/charges-at-zerodha/statutory-and-exchange/articles/what-is-the-annual-maintenance-charge"
+          target="_blank"
+          rel="noopener noreferrer"
+          underline="none"
+          sx={{ color: "#387ed1", fontWeight: 500 }}
+        >
           click here
         </Link>
         .

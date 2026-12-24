@@ -9,6 +9,7 @@ import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import TelegramIcon from "@mui/icons-material/Telegram";
 import AppStoreImg from "../assets/appstoreBadge.svg";
 import GooglePlayImg from "../assets/googlePlayBadge.svg";
+import { Link as RouterLink } from "react-router-dom";
 
 const accounts = [
   "Open demat account",
@@ -22,8 +23,8 @@ const accounts = [
 ];
 
 const supports = [
-  "Contact us",
   "Support portal",
+  "Contact us",
   "How to file a complaint?",
   "Status of your complaints",
   "Bulletin",
@@ -44,8 +45,8 @@ const companies = [
 ];
 
 const quickLinks = [
-  "Upcoming IPOs",
   "Brokerage charges",
+  "Upcoming IPOs",
   "Market holidays",
   "Economic calendar",
   " Calculators",
@@ -86,7 +87,7 @@ export default function Footer() {
               flexDirection: "column",
             }}
           >
-            <a className="navbar-logo" href="/">
+            <Link component={RouterLink} to="/" className="navbar-logo">
               <img
                 src={Logo}
                 alt="Zerodha Logo"
@@ -97,7 +98,7 @@ export default function Footer() {
                   marginBottom: "1rem",
                 }}
               />
-            </a>
+            </Link>
             <Typography
               variant="body1"
               sx={{
@@ -198,12 +199,25 @@ export default function Footer() {
               >
                 Account
               </Typography>
-              {accounts.map((account) => (
-                <Link key={account} underline="none" href="#" sx={linkStyle}>
-                  {account}
-                </Link>
-              ))}
+              {accounts.map((account) =>
+                account === "Open demat account" ? (
+                  <Link
+                    key={account}
+                    component={RouterLink}
+                    to="/signup"
+                    underline="none"
+                    sx={linkStyle}
+                  >
+                    {account}
+                  </Link>
+                ) : (
+                  <Link key={account} underline="none" href="#" sx={linkStyle}>
+                    {account}
+                  </Link>
+                ),
+              )}
             </Box>
+
             <Box>
               <Typography
                 variant="h6"
@@ -211,12 +225,25 @@ export default function Footer() {
               >
                 Support
               </Typography>
-              {supports.map((support) => (
-                <Link key={support} underline="none" href="#" sx={linkStyle}>
-                  {support}
-                </Link>
-              ))}
+              {supports.map((support) =>
+                support === "Support portal" ? (
+                  <Link
+                    key={support}
+                    component={RouterLink}
+                    to="/support"
+                    underline="none"
+                    sx={linkStyle}
+                  >
+                    {support}
+                  </Link>
+                ) : (
+                  <Link key={support} underline="none" href="#" sx={linkStyle}>
+                    {support}
+                  </Link>
+                ),
+              )}
             </Box>
+
             <Box>
               <Typography
                 variant="h6"
@@ -224,12 +251,25 @@ export default function Footer() {
               >
                 Company
               </Typography>
-              {companies.map((company) => (
-                <Link key={company} underline="none" href="#" sx={linkStyle}>
-                  {company}
-                </Link>
-              ))}
+              {companies.map((company) =>
+                company === "About" ? (
+                  <Link
+                    key={company}
+                    component={RouterLink}
+                    to="/about"
+                    underline="none"
+                    sx={linkStyle}
+                  >
+                    {company}
+                  </Link>
+                ) : (
+                  <Link key={company} underline="none" href="#" sx={linkStyle}>
+                    {company}
+                  </Link>
+                ),
+              )}
             </Box>
+
             <Box>
               <Typography
                 variant="h6"
@@ -237,11 +277,28 @@ export default function Footer() {
               >
                 Quick links
               </Typography>
-              {quickLinks.map((quickLink) => (
-                <Link key={quickLink} underline="none" href="#" sx={linkStyle}>
-                  {quickLink}
-                </Link>
-              ))}
+              {quickLinks.map((quickLink) =>
+                quickLink === "Brokerage charges" ? (
+                  <Link
+                    key={quickLink}
+                    component={RouterLink}
+                    to="/pricing"
+                    underline="none"
+                    sx={linkStyle}
+                  >
+                    {quickLink}
+                  </Link>
+                ) : (
+                  <Link
+                    key={quickLink}
+                    underline="none"
+                    href="#"
+                    sx={linkStyle}
+                  >
+                    {quickLink}
+                  </Link>
+                ),
+              )}
             </Box>
           </Box>
         </Stack>

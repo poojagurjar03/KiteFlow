@@ -10,8 +10,38 @@ import { watchlists } from "../data/data";
 import { useState } from "react";
 import SettingsIcon from "@mui/icons-material/SettingsOutlined";
 import WatchListItem from "./WatchListItem";
+import { DoughnoutChart } from "./DoughnoutChart";
 
 const bars = [1, 2, 3, 4, 5, 6, 7];
+
+const labels = watchlists.map((subArray) => subArray["name"]);
+
+const data = {
+  labels,
+  datasets: [
+    {
+      label: "Price",
+      data: watchlists.map((stock) => stock.price),
+      backgroundColor: [
+        "rgba(255, 99, 132, 0.5)",
+        "rgba(54, 162, 235, 0.5)",
+        "rgba(255, 206, 86, 0.5)",
+        "rgba(75, 192, 192, 0.5)",
+        "rgba(153, 102, 255, 0.5)",
+        "rgba(255, 159, 64, 0.5)",
+      ],
+      borderColor: [
+        "rgba(255, 99, 132, 1)",
+        "rgba(54, 162, 235, 1)",
+        "rgba(255, 206, 86, 1)",
+        "rgba(75, 192, 192, 1)",
+        "rgba(153, 102, 255, 1)",
+        "rgba(255, 159, 64, 1)",
+      ],
+      borderWidth: 1,
+    },
+  ],
+};
 
 export default function WatchList() {
   const [activeTab, setTab] = useState(1);
@@ -26,7 +56,7 @@ export default function WatchList() {
       sx={{
         borderRight: "1px solid #e5e5e5",
         width: { xs: "100%", md: "472px" },
-        height: "calc(100vh - 64px)",
+        overflowY: "auto",
         flexShrink: 0,
         boxSizing: "border-box",
         pl: 1,
@@ -62,7 +92,7 @@ export default function WatchList() {
         />
       </Box>
 
-      <Box sx={{ flexGrow: 1, overflowY: "auto" }}>
+      <Box sx={{ flexShrink: 0 }}>
         {filteredStocks.map((stock) => (
           <WatchListItem key={stock.name} stock={stock} />
         ))}
@@ -72,11 +102,11 @@ export default function WatchList() {
         direction="row"
         sx={{
           alignItems: "center",
-          position: "sticky",
           bottom: 0,
           backgroundColor: "#ffffff",
           borderTop: "1px solid #e5e5e5",
           height: "60px",
+          flexShrink: 0,
         }}
       >
         {bars.map((bar) => (
@@ -118,6 +148,17 @@ export default function WatchList() {
           <SettingsIcon sx={{ fontSize: "1.1rem" }} />
         </Box>
       </Stack>
+      <Box
+        sx={{
+          p: 2,
+          width: "100%",
+          maxWidth: "420px",
+          mx: "auto",
+          flexShrink: 0,
+        }}
+      >
+        <DoughnoutChart data={data} />
+      </Box>
     </Stack>
   );
 }

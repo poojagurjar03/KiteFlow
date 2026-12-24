@@ -222,7 +222,13 @@ export default function Brokerage() {
         variant="h6"
         sx={{ textAlign: "center", mt: 4, fontWeight: 400, color: "#424242" }}
       >
-        <Link href="#" underline="none" sx={{ color: "#387ed1" }}>
+        <Link
+          href="https://zerodha.com/brokerage-calculator"
+          target="_blank"
+          rel="noopener noreferrer"
+          underline="none"
+          sx={{ color: "#387ed1" }}
+        >
           Calculate your costs upfront
         </Link>{" "}
         using our brokerage calculator

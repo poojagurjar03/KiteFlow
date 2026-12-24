@@ -10,9 +10,64 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import { holdings } from "../data/data";
+import { useState, useEffect } from "react";
+import api from "../utils/api.js";
+import { VerticalGraph } from "../components/VerticalGraph.jsx";
 
 export default function Holdings() {
+  const [allHoldings, setAllHoldings] = useState([]);
+
+  const totalInvestment = allHoldings.reduce(
+    (sum, stock) => sum + Number(stock.avg) * Number(stock.qty),
+    0,
+  );
+  const currentValue = allHoldings.reduce(
+    (sum, stock) => sum + Number(stock.price) * Number(stock.qty),
+    0,
+  );
+  const totalPnL = currentValue - totalInvestment;
+  const pnlPercent =
+    totalInvestment > 0 ? (totalPnL / totalInvestment) * 100 : 0;
+
+  const isTotalProfit = totalPnL >= 0;
+
+  const splitAmount = (val) => {
+    const [whole, decimal] = Number(val)
+      .toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })
+      .split(".");
+    return { whole, decimal };
+  };
+
+  const inv = splitAmount(totalInvestment);
+  const cur = splitAmount(currentValue);
+
+  useEffect(() => {
+    api
+      .get("/allHoldings")
+      .then((res) => {
+        setAllHoldings(res.data);
+      })
+      .catch((err) => {
+        console.error("Failed to fetch holdings:", err);
+      });
+  }, []);
+
+  const labels = allHoldings.map((subArray) => subArray["name"]);
+
+  const data = {
+    labels,
+    datasets: [
+      {
+        label: "Stock Price",
+        data: allHoldings.map((stock) => stock.price),
+        backgroundColor: "rgba(255, 99, 132, 0.5)",
+      },
+    ],
+  };
+
   return (
     <Container sx={{ pt: "1.5rem", pb: "3rem" }}>
       <Typography
@@ -24,7 +79,7 @@ export default function Holdings() {
           mb: 3,
         }}
       >
-        Holdings ({holdings.length})
+        Holdings ({allHoldings.length})
       </Typography>
 
       <TableContainer
@@ -36,7 +91,13 @@ export default function Holdings() {
         <Table size="small">
           <TableHead>
             <TableRow>
-              <TableCell sx={{ color: "#9b9b9b", fontWeight: 400, py: 1.5 }}>
+              <TableCell
+                sx={{
+                  color: "#9b9b9b",
+                  fontWeight: 400,
+                  py: 1.5,
+                }}
+              >
                 Instrument
               </TableCell>
               <TableCell
@@ -85,7 +146,7 @@ export default function Holdings() {
           </TableHead>
 
           <TableBody>
-            {holdings.map((stock) => {
+            {allHoldings.map((stock) => {
               const curValue = stock.price * stock.qty;
               const pnl = curValue - stock.avg * stock.qty;
               const isProfit = pnl >= 0;
@@ -93,7 +154,11 @@ export default function Holdings() {
               return (
                 <TableRow
                   key={stock.name}
-                  sx={{ "&:hover": { backgroundColor: "#f9f9f9" } }}
+                  sx={{
+                    "&:hover": {
+                      backgroundColor: "#f9f9f9",
+                    },
+                  }}
                 >
                   <TableCell sx={{ color: "#424242", py: 1.5 }}>
                     {stock.name}
@@ -112,19 +177,25 @@ export default function Holdings() {
                   </TableCell>
                   <TableCell
                     align="right"
-                    sx={{ color: isProfit ? "#4caf50" : "#DF514C" }}
+                    sx={{
+                      color: isProfit ? "#4caf50" : "#DF514C",
+                    }}
                   >
                     {pnl.toFixed(2)}
                   </TableCell>
                   <TableCell
                     align="right"
-                    sx={{ color: stock.isLoss ? "#DF514C" : "#4caf50" }}
+                    sx={{
+                      color: stock.isLoss ? "#DF514C" : "#4caf50",
+                    }}
                   >
                     {stock.net}
                   </TableCell>
                   <TableCell
                     align="right"
-                    sx={{ color: stock.isLoss ? "#DF514C" : "#4caf50" }}
+                    sx={{
+                      color: stock.isLoss ? "#DF514C" : "#4caf50",
+                    }}
                   >
                     {stock.day}
                   </TableCell>
@@ -138,47 +209,87 @@ export default function Holdings() {
       <Stack
         direction={{ xs: "column", sm: "row" }}
         spacing={{ xs: 3, sm: 8 }}
-        sx={{ mt: 5 }}
+        sx={{ mt: 5, mb: 5 }}
       >
         <Box>
           <Typography
-            sx={{ fontSize: "1.6rem", fontWeight: 400, color: "#424242" }}
+            sx={{
+              fontSize: "1.6rem",
+              fontWeight: 400,
+              color: "#424242",
+              fontVariantNumeric: "tabular-nums",
+            }}
           >
-            29,875.
+            {inv.whole}.
             <Box component="span" sx={{ fontSize: "1rem" }}>
-              55
+              {inv.decimal}
             </Box>
           </Typography>
-          <Typography sx={{ fontSize: "0.85rem", color: "#9b9b9b", mt: 0.5 }}>
+          <Typography
+            sx={{
+              fontSize: "0.85rem",
+              color: "#9b9b9b",
+              mt: 0.5,
+            }}
+          >
             Total investment
           </Typography>
         </Box>
 
         <Box>
           <Typography
-            sx={{ fontSize: "1.6rem", fontWeight: 400, color: "#424242" }}
+            sx={{
+              fontSize: "1.6rem",
+              fontWeight: 400,
+              color: "#424242",
+              fontVariantNumeric: "tabular-nums",
+            }}
           >
-            31,428.
+            {cur.whole}.
             <Box component="span" sx={{ fontSize: "1rem" }}>
-              95
+              {cur.decimal}
             </Box>
           </Typography>
-          <Typography sx={{ fontSize: "0.85rem", color: "#9b9b9b", mt: 0.5 }}>
+          <Typography
+            sx={{
+              fontSize: "0.85rem",
+              color: "#9b9b9b",
+              mt: 0.5,
+            }}
+          >
             Current value
           </Typography>
         </Box>
 
         <Box>
           <Typography
-            sx={{ fontSize: "1.6rem", fontWeight: 400, color: "#4caf50" }}
+            sx={{
+              fontSize: "1.6rem",
+              fontWeight: 400,
+              color: isTotalProfit ? "#4caf50" : "#DF514C",
+              fontVariantNumeric: "tabular-nums",
+            }}
           >
-            1,553.40 (+5.20%)
+            {isTotalProfit ? "+" : ""}
+            {totalPnL.toLocaleString("en-IN", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}{" "}
+            ({isTotalProfit ? "+" : ""}
+            {pnlPercent.toFixed(2)}%)
           </Typography>
-          <Typography sx={{ fontSize: "0.85rem", color: "#9b9b9b", mt: 0.5 }}>
+          <Typography
+            sx={{
+              fontSize: "0.85rem",
+              color: "#9b9b9b",
+              mt: 0.5,
+            }}
+          >
             P&amp;L
           </Typography>
         </Box>
       </Stack>
+      <VerticalGraph data={data} />
     </Container>
   );
 }

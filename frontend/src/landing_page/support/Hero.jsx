@@ -34,6 +34,9 @@ export default function Hero() {
             Support Portal
           </Typography>
           <Button
+            href="https://support.zerodha.com/login?next=%2Ftickets%2F"
+            target="_blank"
+            rel="noopener noreferrer"
             variant="contained"
             size="small"
             sx={{

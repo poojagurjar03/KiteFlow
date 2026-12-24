@@ -79,7 +79,9 @@ export default function Hero() {
             <Link
               underline="none"
               color="#387ed1"
-              href="#"
+              href="https://rainmatter.com/"
+              target="_blank"
+              rel="noopener noreferrer"
               sx={{ "&:hover": { color: "#424242" }, fontWeight: 500 }}
             >
               Rainmatter
@@ -92,7 +94,9 @@ export default function Hero() {
             <Link
               underline="none"
               color="#387ed1"
-              href="#"
+              href="https://zerodha.com/z-connect/"
+              target="_blank"
+              rel="noopener noreferrer"
               sx={{ "&:hover": { color: "#424242" }, fontWeight: 500 }}
             >
               blog
@@ -101,7 +105,9 @@ export default function Hero() {
             <Link
               underline="none"
               color="#387ed1"
-              href="#"
+              href="https://zerodha.com/media"
+              target="_blank"
+              rel="noopener noreferrer"
               sx={{ "&:hover": { color: "#424242" }, fontWeight: 500 }}
             >
               saying about us
@@ -110,7 +116,9 @@ export default function Hero() {
             <Link
               underline="none"
               color="#387ed1"
-              href="#"
+              href="https://zerodha.com/about/philosophy/"
+              target="_blank"
+              rel="noopener noreferrer"
               sx={{ "&:hover": { color: "#424242" }, fontWeight: 500 }}
             >
               philosophies

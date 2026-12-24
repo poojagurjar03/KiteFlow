@@ -8,9 +8,23 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import { positions } from "../data/data";
+import { useState, useEffect } from "react";
+import api from "../utils/api.js";
 
 export default function Positions() {
+  const [allPositions, setAllPositions] = useState([]);
+
+  useEffect(() => {
+    api
+      .get("/allPositions")
+      .then((res) => {
+        setAllPositions(res.data);
+      })
+      .catch((err) => {
+        console.error("Failed to fetch Positions:", err);
+      });
+  });
+
   return (
     <Container sx={{ pt: "1.5rem", pb: "3rem" }}>
       <Typography
@@ -22,7 +36,7 @@ export default function Positions() {
           mb: 3,
         }}
       >
-        Positions ({positions.length})
+        Positions ({allPositions.length})
       </Typography>
 
       <TableContainer
@@ -34,7 +48,13 @@ export default function Positions() {
         <Table size="small">
           <TableHead>
             <TableRow>
-              <TableCell sx={{ color: "#9b9b9b", fontWeight: 400, py: 1.5 }}>
+              <TableCell
+                sx={{
+                  color: "#9b9b9b",
+                  fontWeight: 400,
+                  py: 1.5,
+                }}
+              >
                 Product
               </TableCell>
               <TableCell sx={{ color: "#9b9b9b", fontWeight: 400 }}>
@@ -74,7 +94,7 @@ export default function Positions() {
           </TableHead>
 
           <TableBody>
-            {positions.map((stock) => {
+            {allPositions.map((stock) => {
               const curValue = stock.price * stock.qty;
               const pnl = curValue - stock.avg * stock.qty;
               const isProfit = pnl >= 0;
@@ -82,7 +102,11 @@ export default function Positions() {
               return (
                 <TableRow
                   key={stock.name}
-                  sx={{ "&:hover": { backgroundColor: "#f9f9f9" } }}
+                  sx={{
+                    "&:hover": {
+                      backgroundColor: "#f9f9f9",
+                    },
+                  }}
                 >
                   <TableCell sx={{ color: "#666", py: 1.5 }}>
                     {stock.product}
@@ -99,13 +123,17 @@ export default function Positions() {
                   </TableCell>
                   <TableCell
                     align="right"
-                    sx={{ color: isProfit ? "#4caf50" : "#DF514C" }}
+                    sx={{
+                      color: isProfit ? "#4caf50" : "#DF514C",
+                    }}
                   >
                     {pnl.toFixed(2)}
                   </TableCell>
                   <TableCell
                     align="right"
-                    sx={{ color: stock.isLoss ? "#DF514C" : "#4caf50" }}
+                    sx={{
+                      color: stock.isLoss ? "#DF514C" : "#4caf50",
+                    }}
                   >
                     {stock.day}
                   </TableCell>

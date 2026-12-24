@@ -13,3 +13,7 @@ build/
 # Logs & OS files
 *.log
 .DS_Store
+
+
+.prettierrc
+.vitest/

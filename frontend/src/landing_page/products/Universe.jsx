@@ -5,6 +5,7 @@ import StreakImg from "../../assets/streakLogo.png";
 import SmallCaseImg from "../../assets/smallcaseLogo.png";
 import DittoImg from "../../assets/dittoLogo.png";
 import TijoriImg from "../../assets/tijori.svg";
+import { Link as RouterLink } from "react-router-dom";
 
 export default function Universe() {
   return (
@@ -48,7 +49,9 @@ export default function Universe() {
         <Box sx={{ flex: 3, textAlign: "center" }}>
           <Link
             underline="none"
-            href="#"
+            href="https://www.zerodhafundhouse.com/"
+            target="_blank"
+            rel="noopener noreferrer"
             sx={{
               display: "block",
               textAlign: "center",
@@ -95,7 +98,9 @@ export default function Universe() {
         <Box sx={{ flex: 3, textAlign: "center" }}>
           <Link
             underline="none"
-            href="#"
+            href="https://sensibull.com/"
+            target="_blank"
+            rel="noopener noreferrer"
             sx={{
               display: "block",
               textAlign: "center",
@@ -142,7 +147,9 @@ export default function Universe() {
         <Box sx={{ flex: 3, textAlign: "center" }}>
           <Link
             underline="none"
-            href="#"
+            href="https://www.tijorifinance.com/"
+            target="_blank"
+            rel="noopener noreferrer"
             sx={{
               display: "block",
               textAlign: "center",
@@ -199,7 +206,9 @@ export default function Universe() {
         <Box sx={{ flex: 3, textAlign: "center" }}>
           <Link
             underline="none"
-            href="#"
+            href="https://streak.tech/"
+            target="_blank"
+            rel="noopener noreferrer"
             sx={{
               display: "block",
               textAlign: "center",
@@ -246,7 +255,9 @@ export default function Universe() {
         <Box sx={{ flex: 3, textAlign: "center" }}>
           <Link
             underline="none"
-            href="#"
+            href="https://smallcase.zerodha.com/"
+            target="_blank"
+            rel="noopener noreferrer"
             sx={{
               display: "block",
               textAlign: "center",
@@ -293,7 +304,9 @@ export default function Universe() {
         <Box sx={{ flex: 3, textAlign: "center" }}>
           <Link
             underline="none"
-            href="#"
+            href="https://joinditto.in/"
+            target="_blank"
+            rel="noopener noreferrer"
             sx={{
               display: "block",
               textAlign: "center",
@@ -340,6 +353,8 @@ export default function Universe() {
       </Stack>
 
       <Button
+        component={RouterLink}
+        to="/signup"
         variant="contained"
         size="large"
         sx={{
@@ -350,6 +365,7 @@ export default function Universe() {
           textTransform: "none",
           fontSize: 24,
           padding: "6px 35px",
+          width: "fit-content",
           "&:hover": {
             backgroundColor: "#000000",
           },

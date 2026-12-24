@@ -47,7 +47,9 @@ export default function Hero() {
           <Link
             underline="none"
             color="#387ed1"
-            href="#"
+            href="https://zerodha.com/investments/"
+            target="_blank"
+            rel="noopener noreferrer"
             sx={{
               "&:hover": { color: "#424242" },
               fontWeight: 500,

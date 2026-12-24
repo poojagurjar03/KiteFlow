@@ -70,7 +70,7 @@ export default function WatchListItem({ stock }) {
         {stock.price}
       </Typography>
 
-      {showActions && <WatchListActions uid={stock.name} />}
+      {showActions && <WatchListActions uid={stock.name} price={stock.price} />}
     </Box>
   );
 }

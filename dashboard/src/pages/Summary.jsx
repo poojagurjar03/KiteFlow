@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+import api from "../utils/api";
 import { Container, Typography, Box, Stack, Link } from "@mui/material";
 import EquityIcon from "@mui/icons-material/DataUsageRounded";
 import CommodityIcon from "@mui/icons-material/WaterDropOutlined";
@@ -16,6 +18,43 @@ const miniPositions = [
 ];
 
 export default function Summary() {
+  const [allHoldings, setAllHoldings] = useState([]);
+
+  useEffect(() => {
+    api
+      .get("/allHoldings")
+      .then((res) => setAllHoldings(res.data))
+      .catch((err) => console.error("Failed to fetch holdings:", err));
+  }, []);
+
+  const totalInvestment = allHoldings.reduce(
+    (sum, stock) => sum + Number(stock.avg) * Number(stock.qty),
+    0,
+  );
+  const currentValue = allHoldings.reduce(
+    (sum, stock) => sum + Number(stock.price) * Number(stock.qty),
+    0,
+  );
+  const totalPnL = currentValue - totalInvestment;
+  const pnlPercent =
+    totalInvestment > 0 ? (totalPnL / totalInvestment) * 100 : 0;
+  const isProfit = totalPnL >= 0;
+
+  const [selectedMetric, setSelectedMetric] = useState("currValue");
+
+  const getSelectedValue = () => {
+    if (selectedMetric === "invValue") return totalInvestment;
+    if (selectedMetric === "p&l") return totalPnL;
+    return currentValue;
+  };
+
+  const displayedValue = getSelectedValue();
+
+  const formatAmount = (val) =>
+    Math.abs(val) >= 1000 ? `${(val / 1000).toFixed(2)}k` : val.toFixed(2);
+
+  const userName = localStorage.getItem("userName") || "User";
+
   return (
     <Container>
       <Box sx={{ borderBottom: "1px solid #e5e5e5", pt: "2rem" }}>
@@ -23,7 +62,7 @@ export default function Summary() {
           variant="h4"
           sx={{ fontSize: "1.8rem", opacity: 0.9, pb: "1rem" }}
         >
-          Hi, Username
+          Hi, {userName}
         </Typography>
       </Box>
 
@@ -192,7 +231,7 @@ export default function Summary() {
             variant="subtitle1"
             sx={{ pl: "0.8rem", fontSize: "1.4rem", color: "#424242" }}
           >
-            Holdings (17)
+            Holdings ({allHoldings.length})
           </Typography>
         </Stack>
 
@@ -201,19 +240,25 @@ export default function Summary() {
             <Stack direction="row" spacing={1} sx={{ alignItems: "baseline" }}>
               <Typography
                 variant="body1"
-                sx={{ fontSize: "3rem", fontWeight: 200, color: "#4caf50" }}
+                sx={{
+                  fontSize: "3rem",
+                  fontWeight: 200,
+                  color: isProfit ? "#4caf50" : "#df514c",
+                }}
               >
-                2.24K
+                {isProfit ? "+" : ""}
+                {formatAmount(totalPnL)}
               </Typography>
               <Typography
                 variant="subtitle1"
                 sx={{
-                  color: "#4caf50",
+                  color: isProfit ? "#4caf50" : "#df514c",
                   pr: "1.5rem",
                   fontWeight: 300,
                 }}
               >
-                +16.90%
+                {isProfit ? "+" : ""}
+                {pnlPercent.toFixed(2)}%
               </Typography>
             </Stack>
             <Typography
@@ -234,7 +279,7 @@ export default function Summary() {
             >
               Current value{" "}
               <Box component="span" sx={{ color: "#434343" }}>
-                15.46k
+                {formatAmount(currentValue)}
               </Box>
             </Typography>
             <Typography
@@ -243,7 +288,7 @@ export default function Summary() {
             >
               Investment{" "}
               <Box component="span" sx={{ color: "#434343" }}>
-                13.23k
+                {formatAmount(totalInvestment)}
               </Box>
             </Typography>
           </Box>
@@ -266,16 +311,32 @@ export default function Summary() {
           <Box sx={{ width: "10%", backgroundColor: "#ffb300" }} />
         </Box>
 
-        <Stack direction="row">
+        <Stack direction="row" sx={{ alignItems: "center", mt: 1 }}>
           <Typography
             variant="subtitle1"
-            sx={{ fontSize: "1.4rem", color: "#424242", pr: "2rem" }}
+            sx={{
+              fontSize: "1.4rem",
+              color:
+                selectedMetric === "p&l"
+                  ? isProfit
+                    ? "#4caf50"
+                    : "#df514c"
+                  : "#424242",
+              pr: "2rem",
+              fontVariantNumeric: "tabular-nums",
+            }}
           >
-            ₹15,463.77
+            {selectedMetric === "p&l" && isProfit ? "+" : ""}₹
+            {displayedValue.toLocaleString("en-IN", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}
           </Typography>
+
           <RadioGroup
             row
-            defaultValue="currValue"
+            value={selectedMetric}
+            onChange={(e) => setSelectedMetric(e.target.value)}
             name="row-radio-buttons-group"
           >
             <FormControlLabel
@@ -381,8 +442,7 @@ export default function Summary() {
               <Box key={pos.name}>
                 <Stack
                   direction="row"
-                  justifyContent="space-between"
-                  sx={{ mb: 0.5 }}
+                  sx={{ mb: 0.5, justifyContent: "space-between" }}
                 >
                   <Typography sx={{ fontSize: "0.85rem", color: "#666666" }}>
                     {pos.name}

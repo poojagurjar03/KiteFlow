@@ -255,7 +255,9 @@ export default function ChargesExplained() {
             <br /> For BSDA demat account: Zero charges if the holding value is
             less than ₹4,00,000. To learn more about BSDA,{" "}
             <Link
-              href="#"
+              href="https://support.zerodha.com/category/account-opening/offline-account-opening/bsda/articles/how-to-open-a-basic-service-demat-account-at-zerodha"
+              target="_blank"
+              rel="noopener noreferrer"
               underline="none"
               sx={{ color: "#387ed1", fontWeight: 500 }}
             >
@@ -266,7 +268,9 @@ export default function ChargesExplained() {
             For non-BSDA demat accounts: ₹300/year + 18% GST charged quarterly
             (90 days). To learn more about AMC,{" "}
             <Link
-              href="#"
+              href="https://support.zerodha.com/category/account-opening/charges-at-zerodha/statutory-and-exchange/articles/what-is-the-annual-maintenance-charge"
+              target="_blank"
+              rel="noopener noreferrer"
               underline="none"
               sx={{ color: "#387ed1", fontWeight: 500 }}
             >
@@ -336,7 +340,9 @@ export default function ChargesExplained() {
             Interest is levied at 18% a year or 0.05% per day on the debit
             balance in your trading account.{" "}
             <Link
-              href="#"
+              href="https://support.zerodha.com/category/console/ledger/articles/interest-charges"
+              target="_blank"
+              rel="noopener noreferrer"
               underline="none"
               sx={{ color: "#387ed1", fontWeight: 500 }}
             >

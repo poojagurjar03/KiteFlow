@@ -196,8 +196,10 @@ export default function Investments() {
         </Box>
       </Stack>
       <Button
+        href="https://zerodha.com/investments/"
+        target="_blank"
+        rel="noopener noreferrer"
         variant="contained"
-        size="large"
         sx={{
           mt: "2rem",
           textTransform: "none",
@@ -208,6 +210,7 @@ export default function Investments() {
           },
           fontWeight: 500,
           display: "block",
+          width: "fit-content",
           mx: "auto",
           mb: "3rem",
         }}
